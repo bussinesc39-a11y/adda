@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An electronic accessory for sale.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product name" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "category": { "type": "string", "description": "Category (e.g., mobile covers, earbuds)" },
+        "image": { "type": "string", "description": "Image URL" },
+        "stock": { "type": "integer", "description": "Available quantity" }
+      },
+      "required": ["name", "price", "category", "image"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the customer" },
+        "items": { "type": "array", "description": "List of items purchased" },
+        "total": { "type": "number", "description": "Total order amount" },
+        "status": { "type": "string", "enum": ["pending", "shipped", "delivered", "cancelled"] },
+        "shippingAddress": { "type": "object", "description": "Shipping details" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "gender": { "type": "string" },
+        "phone": { "type": "string" },
+        "cart": { "type": "array", "description": "Current shopping cart items" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/products": { "schema": "Product", "description": "Public product catalog" },
+    "/orders": { "schema": "Order", "description": "Customer orders" },
+    "/users": { "schema": "User", "description": "User profiles and roles" },
+    "/carts": { "schema": "object", "description": "User shopping carts" }
+  }
+}
